@@ -24,9 +24,15 @@ python3 -m unittest test_main -v
 ```
 
 `main.py` (Python 3.13, standard library only) reads `entry.txt`, checks it
-is a single line of 1–140 characters, and prints it. `test_main.py` asserts
-the length and single-line rules and that over-long or multi-line input is
-rejected.
+is a single line of 1–140 characters, and prints it. It also writes the
+same line to `entry.txt` inside the output directory — taken from the
+`MAKEFUN_OUTPUT_DIR` environment variable, defaulting to `/output` — so
+the judge can read the entry from there. Set `MAKEFUN_OUTPUT_DIR` to a
+scratch directory when running locally if you don't want it writing to
+`/output`. `test_main.py` asserts the length and single-line rules, that
+over-long or multi-line input is rejected, and that running `main.py`
+with `MAKEFUN_OUTPUT_DIR` pointed at an empty directory leaves an
+`entry.txt` there holding exactly the excuse line.
 
 ## Owner
 
